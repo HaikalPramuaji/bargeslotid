@@ -745,10 +745,23 @@
       .wa-fab span{display:none}
       .wa-fab{padding:12px;border-radius:50%}
     }
-    @media(prefers-reduced-motion:reduce){
+   @media(prefers-reduced-motion:reduce){
       .hero-photo-layer,.hero-wave,.radar-ring{animation:none!important}
       *{transition-duration:.01ms!important}
     }
+
+    /* Quick Actions: warna teks rapi di Mode Terang & Mode Malam */
+    .quick-action{color:var(--ink)}
+    .quick-action b{color:var(--ink)}
+    .quick-action small{color:var(--muted)}
+    body[data-theme="dark"] .quick-action,
+    body[data-theme="dark"] .quick-action b{color:#ffffff}
+    body[data-theme="dark"] .quick-action small{color:#c5d6e3}
+    body[data-theme="dark"] .quick-action:hover{border-color:#5ed6dc}
+  </style>
+</head>
+<body>
+<header class="topbar">
   </style>
 </head>
 <body>
@@ -792,7 +805,7 @@
 </div>
 
 <main class="shell">
- <!-- OVERVIEW -->
+<!-- OVERVIEW -->
   <section class="view active" id="view-home">
     <div class="hero">
       <div class="hero-photo-layer" aria-hidden="true"></div>
@@ -865,20 +878,18 @@
       </div>
     </div>
 
-    <div class="section-row">
-      <div><h2>Available Trading Routes</h2><p>Rute aktif siap jalan — langsung pilih <b>Peta</b> atau <b>Detail</b>.</p></div>
-      <button class="text-link" data-view="fleet">Semua armada <i data-lucide="arrow-right"></i></button>
-    </div>
-    <div id="home-route-list" class="home-route-list"></div>
-
-    <div class="kpi-grid" id="home-kpis"></div>
-
-    <div class="section-row"><div><h2>Quick Actions</h2><p>Akses cepat ke proses charter harian.</p></div></div>
+    <div class="section-row" style="margin-top:16px"><div><h2>Quick Actions</h2><p>Akses cepat ke proses charter harian.</p></div></div>
     <div class="quick-actions">
       <button class="quick-action" data-action="owner-request"><span class="quick-icon"><i data-lucide="ship"></i></span><span><b>Titip Armada / Free Vessel</b><small>Daftarkan Tongkang, MV, atau LCT Anda ke BargeSlot Desk.</small></span></button>
       <button class="quick-action" data-action="cargo-inquiry"><span class="quick-icon"><i data-lucide="package-plus"></i></span><span><b>Ajukan Cargo / Shipping Order</b><small>Kirim kebutuhan muatan, kami cocokkan dengan unit direct terdekat.</small></span></button>
       <button class="quick-action" data-view="tools"><span class="quick-icon"><i data-lucide="calculator"></i></span><span><b>Estimasi Jarak &amp; Fee</b><small>Hitung estimasi NM, hari layar, solar, dan pembagian fee wajar.</small></span></button>
     </div>
+
+    <div class="section-row">
+      <div><h2>Available Trading Routes</h2><p>Rute aktif siap jalan — langsung pilih <b>Peta</b> atau <b>Detail</b>.</p></div>
+      <button class="text-link" data-view="fleet">Semua armada <i data-lucide="arrow-right"></i></button>
+    </div>
+    <div id="home-route-list" class="home-route-list"></div>
 
     <div class="grid-2" style="margin-top:18px">
       <div class="panel"><div class="panel-head"><div><h3>Open Cargo Requirements</h3><p>Kebutuhan pengangkutan aktif yang sedang dicari armadanya.</p></div><button class="text-link" data-view="cargo">Buka board <i data-lucide="arrow-right"></i></button></div><div id="home-cargo-list"></div></div>
@@ -1883,16 +1894,6 @@ function renderHome(){
   $('hero-jetties').textContent = state.jetties.length;
   $('hero-cargo').textContent = openCargo;
   $('hero-mv').textContent = mvCount;
-
-  const kpis = [
-    ['Available fleet', ready, 'Unit status Ready saat ini', 'ship', ''],
-    ['Cargo / SO terbuka', openCargo, 'Kebutuhan muatan aktif', 'package', 'blue'],
-    ['Jetty terindeks', state.jetties.length, `${state.jetties.filter(hasCoords).length} titik berkoordinat`, 'map-pin', ''],
-    isAdmin()
-      ? ['Kontak vault privat', Object.keys(vault.units).length + Object.keys(vault.cargos).length, 'Tersimpan khusus mode Admin', 'lock', 'gold']
-      : ['Pipeline aktif', state.tickets.length, 'Transaksi sedang diproses', 'workflow', 'gold']
-  ];
-  $('home-kpis').innerHTML = kpis.map(([t,v,d,ic,cls])=>`<div class="kpi"><div class="kpi-top"><span>${t}</span><span class="kpi-icon ${cls}"><i data-lucide="${ic}"></i></span></div><div class="kpi-value mono">${fmt(v)}</div><div class="kpi-foot">${d}</div></div>`).join('');
 
   $('home-cargo-list').innerHTML = state.cargos.slice(0,5).map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)">
     <div style="min-width:0"><div style="font-size:11.5px;font-weight:800">${esc(c.id)} · ${esc(c.commodity)} (${esc(c.qty)})</div><div style="font-size:10px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.pol)} → ${esc(c.pod)}</div></div>
