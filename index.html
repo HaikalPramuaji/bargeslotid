@@ -792,7 +792,7 @@
 </div>
 
 <main class="shell">
-  <!-- OVERVIEW -->
+ <!-- OVERVIEW -->
   <section class="view active" id="view-home">
     <div class="hero">
       <div class="hero-photo-layer" aria-hidden="true"></div>
@@ -836,12 +836,6 @@
     </div>
 
     <div class="section-row" style="margin-top:14px">
-      <div><h2>Available Trading Routes</h2><p>Rute aktif siap jalan — langsung pilih <b>Peta</b> atau <b>Detail</b>.</p></div>
-      <button class="text-link" data-view="fleet">Semua armada <i data-lucide="arrow-right"></i></button>
-    </div>
-    <div id="home-route-list" class="home-route-list"></div>
-
-    <div class="section-row">
       <div><h2>Fleet Position &amp; Live Radar</h2><p>Radar sonar menunjukkan armada <b>READY</b> di titik muat (POL).</p></div>
       <span class="status status-ready" id="home-network-badge">Radar aktif</span>
     </div>
@@ -852,7 +846,6 @@
           <select id="home-basemap" aria-label="Style peta">
             <option value="hybrid">Satellite + Labels</option>
             <option value="light">Nautical Light</option>
-            <option value="dark">Marine Dark</option>
           </select>
           <select id="home-region-filter" aria-label="Filter provinsi"><option value="ALL">Semua provinsi</option></select>
           <select id="home-contract-filter" aria-label="Filter kontrak"><option value="ALL">Semua kontrak</option><option value="FC">FC</option><option value="TC">TC</option><option value="FC/TC">FC / TC</option></select>
@@ -871,6 +864,12 @@
         <div id="home-map-summary"><strong>Memuat radar…</strong></div>
       </div>
     </div>
+
+    <div class="section-row">
+      <div><h2>Available Trading Routes</h2><p>Rute aktif siap jalan — langsung pilih <b>Peta</b> atau <b>Detail</b>.</p></div>
+      <button class="text-link" data-view="fleet">Semua armada <i data-lucide="arrow-right"></i></button>
+    </div>
+    <div id="home-route-list" class="home-route-list"></div>
 
     <div class="kpi-grid" id="home-kpis"></div>
 
@@ -967,10 +966,9 @@
         <div class="map-toolbar">
           <span>NETWORK MAP</span>
           <div class="map-toolbar-controls">
-            <select id="jetty-basemap" aria-label="Style peta jetty">
+           <select id="jetty-basemap" aria-label="Style peta jetty">
               <option value="hybrid">Satellite + Labels</option>
               <option value="light">Nautical Light</option>
-              <option value="dark">Marine Dark</option>
             </select>
             <select id="jetty-route-contract" aria-label="Filter garis rute">
               <option value="ALL">Semua rute</option><option value="FC">Hanya FC</option><option value="TC">Hanya TC</option>
@@ -1287,8 +1285,7 @@ const BASEMAPS = {
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Tiles © Esri'}),
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,opacity:.9})
   ],
-  light: () => [L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'})],
-  dark: () => [L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'})]
+  light: () => [L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'})]
 };
 
 const $ = id => document.getElementById(id);
@@ -3217,10 +3214,10 @@ function bindEvents(){
     renderFleet();
   }));
   $('theme-toggle').addEventListener('click', ()=>{
-    state.theme = state.theme==='dark'?'light':'dark'; savePublic(); applyTheme(); refreshIcons();
-    const bm = state.theme==='dark'?'dark':'hybrid';
-    $('home-basemap').value = bm; if(homeMap) homeTileGroup = setBasemap(homeMap, homeTileGroup, bm);
-    $('jetty-basemap').value = bm; if(jettyMap) jettyTileGroup = setBasemap(jettyMap, jettyTileGroup, bm);
+    state.theme = state.theme==='dark'?'light':'dark';
+    savePublic();
+    applyTheme();
+    refreshIcons();
   });
   $('hero-search-btn').addEventListener('click', ()=>{
     $('fleet-search').value = $('global-search').value;
